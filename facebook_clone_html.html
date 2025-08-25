@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social App Prototype</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #f0f2f5; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: #4267B2; color: #fff; position: sticky; top:0; z-index:100; }
+  header h1 { margin:0; font-size: 24px; }
+  header input { padding: 5px 10px; border-radius: 20px; border: none; width: 200px; }
+  .container { display: flex; max-width: 1000px; margin: 20px auto; gap: 20px; }
+  .sidebar { width: 250px; background: #fff; padding: 15px; border-radius: 8px; }
+  .feed { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+  .post-box { background: #fff; padding: 15px; border-radius: 8px; }
+  .post-box textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; resize: none; }
+  .post { background: #fff; padding: 15px; border-radius: 8px; }
+  .post-header { display: flex; align-items: center; gap: 10px; }
+  .post-header img { width:40px; height:40px; border-radius:50%; }
+  .post-content { margin: 10px 0; }
+  .post-actions { display: flex; gap: 10px; color: #65676b; font-size: 14px; }
+  button { cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SocialApp</h1>
+  <input type="text" placeholder="Search...">
+</header>
+<div class="container">
+  <div class="sidebar">
+    <h3>Friends</h3>
+    <ul id="friendsList">
+      <li>Alice</li>
+      <li>Bob</li>
+      <li>Charlie</li>
+    </ul>
+  </div>
+  <div class="feed">
+    <div class="post-box">
+      <textarea id="postInput" rows="3" placeholder="What's on your mind?"></textarea>
+      <button onclick="createPost()">Post</button>
+    </div>
+    <div id="postsContainer"></div>
+  </div>
+</div>
+<script>
+  const postsContainer = document.getElementById('postsContainer');
+
+  function createPost() {
+    const input = document.getElementById('postInput');
+    if(input.value.trim() === '') return;
+    const post = document.createElement('div');
+    post.className = 'post';
+    post.innerHTML = `<div class='post-header'><img src='https://via.placeholder.com/40' alt='User'><strong>You</strong></div>
+      <div class='post-content'>${input.value}</div>
+      <div class='post-actions'>
+        <span onclick='likePost(this)'>Like</span> • 
+        <span onclick='commentPost(this)'>Comment</span> • 
+        <span onclick='sharePost(this)'>Share</span>
+      </div>`;
+    postsContainer.prepend(post);
+    input.value = '';
+  }
+
+  function likePost(el) { alert('You liked this post!'); }
+  function commentPost(el) { alert('Comment feature placeholder'); }
+  function sharePost(el) { alert('Share feature placeholder'); }
+  
+</script>
+</body>
+</html>
